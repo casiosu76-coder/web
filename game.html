@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Trò chơi Đoán Hình Phú Quốc</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dong-son-bg">
+<header>
+    <div class="logo-title">
+        <h1>TRÒ CHƠI ĐOÁN HÌNH PHÚ QUỐC</h1>
+        <p class="subtitle">Bạn hiểu đảo ngọc đến đâu?</p>
+    </div>
+    <nav class="main-nav">
+        <a href="index.html">Trang chủ</a>
+        <a href="index.html#vanhoa">Văn hóa</a>
+        <a href="index.html#dulich">Du lịch</a>
+        <a href="index.html#amthuc">Ẩm thực</a>
+        <a href="index.html#langnghe">Làng nghề</a>
+        <a href="index.html#lehoi">Lễ hội</a>
+        <a href="index.html#nhanvat">Nhân vật lịch sử</a>
+    </nav>
+</header>
+
+<main>
+    <div id="quiz-container">
+        <div id="timer">Thời gian: <span id="time">0</span> giây</div>
+        <div id="quiz-progress">Câu <span id="current-question">1</span>/<span id="total-question">0</span></div>
+
+        <div id="image-container">
+            <img id="quiz-image" src="" alt="Hình để đoán">
+        </div>
+
+        <div id="options-container">
+            <!-- JS sẽ thêm các lựa chọn -->
+        </div>
+
+        <button id="next-btn">Câu tiếp theo</button>
+    </div>
+
+    <div id="scoreboard">
+        <h2>Bảng xếp hạng thời gian</h2>
+        <ul id="ranking-list"></ul>
+    </div>
+
+    <div id="feedback-section">
+        <h2>Phản hồi của bạn</h2>
+        <form id="feedback-form">
+            <input type="text" id="name" placeholder="Tên của bạn" required><br><br>
+
+            <select id="topic" required>
+                <option value="">-- Chọn chủ đề --</option>
+                <option value="Văn hóa">Văn hóa</option>
+                <option value="Du lịch">Du lịch</option>
+                <option value="Ẩm thực">Ẩm thực</option>
+                <option value="Làng nghề">Làng nghề</option>
+                <option value="Lễ hội">Lễ hội</option>
+                <option value="Nhân vật lịch sử">Nhân vật lịch sử</option>
+            </select><br><br>
+
+            <textarea id="message" rows="4" placeholder="Nhập phản hồi..." required></textarea><br><br>
+            <button type="submit">Gửi phản hồi</button>
+        </form>
+
+        <div id="feedback-list">
+            <h3>Các phản hồi trước:</h3>
+            <ul id="feedbacks"></ul>
+        </div>
+    </div>
+
+    <div class="nav-buttons">
+        <button onclick="history.back()">Quay lại trang trước</button>
+        <button onclick="window.location.href='index.html'">Về trang chủ Phú Quốc</button>
+    </div>
+</main>
+
+<footer>
+    <p>Mini Game – Đoán Hình Phú Quốc – Lớp 12A5</p>
+</footer>
+
+<script src="script-game.js"></script>
+</body>
+</html>

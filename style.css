@@ -1,0 +1,197 @@
+/* style.css – giao diện hiện đại, vàng/đỏ nhạt, nền trống đồng */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+    background-image: url("images/trong-dong.jpg"); /* đổi tên ảnh nếu khác */
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    color: #222;
+}
+
+/* Lớp phủ để chữ dễ đọc */
+.overlay {
+    min-height: 100vh;
+    background: rgba(255, 255, 255, 0.88);
+}
+
+/* HEADER + MENU */
+header {
+    background: linear-gradient(90deg, #f5d067, #fbdc8b);
+    padding: 16px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #e89b4a;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: #b81f24;
+    letter-spacing: 1px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+nav a {
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    color: #8c0000;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid transparent;
+    transition: 0.25s;
+}
+
+nav a:hover {
+    background: #b81f24;
+    color: #fff;
+    border-color: #fff3b0;
+}
+
+/* KHỐI NỘI DUNG CHÍNH */
+main {
+    padding: 26px 8% 50px;
+}
+
+.section-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 18px;
+    padding: 22px 20px 26px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    border: 1px solid #f3cd7b;
+    margin-bottom: 24px;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+    color: #b81f24;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.section-title span.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #f6c85e;
+}
+
+.section-subtitle {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 12px;
+}
+
+p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+/* LƯỚI HÌNH ẢNH */
+.grid-images {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+}
+
+.grid-images img {
+    width: 100%;
+    border-radius: 12px;
+    object-fit: cover;
+    height: 150px;
+    border: 2px solid #f4d46c;
+}
+
+/* KHUNG VIDEO */
+.video-box {
+    margin-top: 16px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid #f4d46c;
+}
+
+.video-box iframe {
+    width: 100%;
+    min-height: 230px;
+    border: none;
+}
+
+/* FORM LIÊN HỆ */
+form {
+    display: grid;
+    gap: 12px;
+    max-width: 520px;
+}
+
+label {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+input, textarea {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #e0c266;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: #b81f24;
+    box-shadow: 0 0 0 2px rgba(184,31,36,0.15);
+}
+
+button {
+    border: none;
+    border-radius: 999px;
+    padding: 10px 20px;
+    background: #b81f24;
+color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.95rem;
+    width: fit-content;
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 12px 0 18px;
+    font-size: 0.85rem;
+    color: #6a4b16;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    main {
+        padding-inline: 5%;
+    }
+}

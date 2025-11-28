@@ -1,0 +1,263 @@
+ /* Nền chung màu vàng nhạt, có thể sau này thêm ảnh trống đồng */
+body.dong-son-bg {
+    font-family: Arial, sans-serif;
+    background-color: #fff3e0; /* vàng nhạt */
+    color: #b71c1c; /* đỏ đậm */
+    margin: 0;
+    padding: 0;
+}
+
+/* HEADER & NAV */
+header {
+    background: linear-gradient(90deg, #ffcc80, #ffb74d);
+    padding: 10px 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo-title h1 {
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    margin: 4px 0 0 0;
+    font-size: 14px;
+}
+
+.main-nav {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    background-color: #f44336;
+    color: #fff;
+    font-size: 14px;
+}
+
+.main-nav a:hover {
+    background-color: #d32f2f;
+}
+
+/* HERO TRANG CHỦ */
+.hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 20px;
+    gap: 20px;
+}
+
+.hero-text {
+    flex: 1 1 250px;
+}
+
+.hero-text h2 {
+    margin-top: 0;
+}
+
+.hero-text button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: none;
+    background-color: #f44336;
+    color: #fff;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.hero-text button:hover {
+    background-color: #d32f2f;
+}
+
+.hero-img {
+    flex: 1 1 250px;
+    text-align: center;
+}
+
+.hero-img img {
+    max-width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* CÁC SECTION THÔNG TIN TRANG CHỦ */
+.info-section {
+    padding: 20px;
+    margin: 10px 20px;
+    background-color: #fff8e1;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.callout {
+    margin: 20px;
+    padding: 20px;
+    text-align: center;
+    background-color: #ffe0b2;
+    border-radius: 10px;
+}
+
+.callout button {
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: none;
+    background-color: #f44336;
+    color: #fff;
+    cursor: pointer;
+}
+
+.callout button:hover {
+    background-color: #d32f2f;
+}
+
+/* QUIZ CONTAINER – TRANG GAME */
+#quiz-container {
+    margin: 20px auto;
+    padding: 20px;
+    max-width: 600px;
+    background-color: #fff8e1;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+#quiz-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* Nút chung */
+#options-container button,
+#next-btn,
+.nav-buttons button,
+#feedback-form button {
+    display: block;
+    margin: 8px auto;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #f44336;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#options-container button:hover,
+#next-btn:hover,
+.nav-buttons button:hover,
+#feedback-form button:hover {
+    background-color: #d32f2f;
+}
+
+/* Timer + Progress */
+#timer, #quiz-progress {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+/* BẢNG XẾP HẠNG */
+#scoreboard {
+    margin: 10px auto 0 auto;
+    padding: 20px;
+    max-width: 600px;
+    background-color: #fff8e1;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#ranking-list {
+    list-style-type: none;
+    padding: 0;
+    text-align: left;
+    font-size: 14px;
+}
+
+/* PHẢN HỒI */
+#feedback-section {
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff8e1;
+    border-radius: 10px;
+    max-width: 600px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+#feedback-form input,
+#feedback-form textarea,
+#feedback-form select {
+    width: 80%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #b71c1c;
+    font-size: 14px;
+}
+
+#feedback-list ul {
+    list-style: none;
+    padding: 0;
+}
+
+#feedback-list li {
+    text-align: left;
+    margin-bottom: 8px;
+    padding: 8px;
+    background-color: #fff;
+    border-radius: 5px;
+    border-left: 4px solid #f44336;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.feedback-text {
+    flex: 1;
+}
+
+.feedback-topic {
+    font-size: 12px;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+.delete-btn {
+    border: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: #b71c1c;
+    color: #fff;
+    font-size: 12px;
+}
+
+.delete-btn:hover {
+    background-color: #7f0000;
+}
+
+/* NÚT ĐIỀU HƯỚNG DƯỚI GAME */
+.nav-buttons {
+    margin: 20px auto;
+    text-align: center;
+}
+
+/* FOOTER */
+footer {
+    margin-top: 20px;
+    padding: 10px;
+    text-align: center;
+    background-color: #ffcc80;
+}

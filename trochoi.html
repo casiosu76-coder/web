@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trò chơi đoán địa điểm Phú Quốc</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff8e1;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        h2 { color:#d84315; font-size:32px; margin-bottom:20px; }
+        h3 { color:#ffb74d; font-size:24px; }
+        input { padding:10px; font-size:16px; width:250px; }
+        button { padding:10px 20px; font-size:16px; margin:10px; border:none; border-radius:5px; cursor:pointer; }
+        #guessButton { background-color:#ffb74d; }
+        #homeButton { background-color:#d84315; color:white; }
+        #gameImage { width:60%; border-radius:10px; margin-bottom:20px; }
+        #leaderboard { font-size:18px; color:#6d4c41; text-align:left; display:inline-block; margin-top:10px; }
+    </style>
+</head>
+<body>
+
+    <h2>Trò chơi đoán tên địa điểm Phú Quốc (10 câu)</h2>
+
+    <img id="gameImage" src="" alt="Địa điểm">
+    <p id="locationInfo" style="font-size:16px; color:#6d4c41; margin-bottom:10px;"></p>
+
+    <p style="font-size:18px; color:#6d4c41;">Nhập tên địa điểm bạn đoán:</p>
+    <input type="text" id="guessInput">
+    <button id="guessButton" onclick="checkGuess()">Đoán</button>
+
+    <p id="result" style="font-size:18px; color:#d84315; margin-top:15px;"></p>
+    <p id="score" style="font-size:18px; color:#6d4c41; margin-top:10px;"></p>
+
+    <div id="leaderboardSection" style="margin-top:20px; display:none;">
+        <h3 style="color:#ffb74d;">Bảng xếp hạng gần nhất</h3>
+        <ol id="leaderboard"></ol>
+    </div>
+
+    <button id="homeButton" onclick="goHome()">Quay về trang chủ</button>
+
+<script>
+const locations = [
+    {name: "Bãi Sao", image: "bai_sao.jpg", info: "Bãi Sao – bãi biển nổi tiếng với cát trắng mịn, nước trong xanh."},
+    {name: "Bãi Dài", image: "bai_dai.jpg", info: "Bãi Dài – bãi biển dài hơn 15km, bình yên, lý tưởng để nghỉ dưỡng."},
+    {name: "VinWonders", image: "vinwonders.jpg", info: "VinWonders Phú Quốc – công viên giải trí với nhiều trò chơi hấp dẫn."},
+    {name: "Suối Tranh", image: "suoi_tranh.jpg", info: "Suối Tranh – con suối đẹp, thích hợp tắm suối và picnic."},
+    {name: "Safari", image: "safari.jpg", info: "Vinpearl Safari – công viên động vật hoang dã, tham quan thú quý hiếm."},
+    {name: "Nhà tù Phú Quốc", image: "nha_tu.jpg", info: "Nhà tù Phú Quốc – di tích lịch sử chiến tranh Việt Nam."},
+    {name: "Grand World", image: "grand_world.jpg", info: "Grand World – khu phố thương mại và giải trí kiến trúc đẹp."},
+{name: "Cáp treo Hòn Thơm", image: "cap_treo.jpg", info: "Cáp treo Hòn Thơm – cáp treo vượt biển dài nhất thế giới."}
+];
+
+let questions = [];
+while(questions.length < 10){
+    let rand = locations[Math.floor(Math.random() * locations.length)];
+    if(!questions.includes(rand)) questions.push(rand);
+}
+
+let currentIndex = 0;
+let score = 0;
+
+function loadQuestion(){
+    const loc = questions[currentIndex];
+    document.getElementById("gameImage").src = loc.image;
+    document.getElementById("locationInfo").innerText = loc.info;
+    document.getElementById("guessInput").value = "";
+    document.getElementById("result").innerText = "";
+    document.getElementById("score").innerText = `Câu ${currentIndex+1}/10 | Điểm: ${score}`;
+}
+
+loadQuestion();
+
+function checkGuess(){
+    const input = document.getElementById("guessInput").value.trim().toLowerCase();
+    const currentLocation = questions[currentIndex];
+    if(input === currentLocation.name.toLowerCase()){
+        score++;
+        document.getElementById("result").innerText = `Chính xác! 🎉`;
+    } else {
+        document.getElementById("result").innerText = `Sai rồi! Đáp án: ${currentLocation.name}`;
+    }
+    currentIndex++;
+    if(currentIndex < questions.length){
+        setTimeout(loadQuestion,1500);
+    } else {
+        endGame();
+    }
+}
+
+function endGame(){
+    document.getElementById("gameImage").style.display = "none";
+    document.getElementById("locationInfo").style.display = "none";
+    document.getElementById("guessInput").style.display = "none";
+    document.getElementById("guessButton").style.display = "none";
+    document.getElementById("result").innerText = `Trò chơi kết thúc! Bạn được ${score}/10 điểm.`;
+    saveScore(score);
+    showLeaderboard();
+}
+
+function saveScore(score){
+    let leaderboard = JSON.parse(localStorage.getItem("phuquocLeaderboard")) || [];
+    let name = prompt("Nhập tên bạn để lưu bảng xếp hạng:", "Người chơi");
+    leaderboard.push({name, score});
+    leaderboard.sort((a,b)=>b.score - a.score);
+    if(leaderboard.length>5) leaderboard = leaderboard.slice(0,5);
+    localStorage.setItem("phuquocLeaderboard", JSON.stringify(leaderboard));
+}
+
+function showLeaderboard(){
+    const leaderboard = JSON.parse(localStorage.getItem("phuquocLeaderboard")) || [];
+    const list = document.getElementById("leaderboard");
+    list.innerHTML = "";
+    leaderboard.forEach(item=>{
+        const li = document.createElement("li");
+        li.innerText = `${item.name} - ${item.score}/10`;
+        list.appendChild(li);
+    });
+    document.getElementById("leaderboardSection").style.display = "block";
+}
+
+function goHome(){
+    window.location.href = "index.html"; // đổi thành link trang chủ
+}
+</script>
+
+</body>
+</html>
